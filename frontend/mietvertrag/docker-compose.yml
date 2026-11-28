@@ -15,6 +15,7 @@ services:
         VITE_AGB_URL:           ${VITE_AGB_URL:-https://mycontentpilot.de/agb}
         VITE_CONTACT_URL:       ${VITE_CONTACT_URL:-https://mycontentpilot.de/kontakt}
         VITE_SUPPORT_EMAIL:     ${VITE_SUPPORT_EMAIL:-}
+        VITE_PAYPAL_URL:        ${VITE_PAYPAL_URL:-https://www.paypal.me/iqbalnazir}
     image: mietvertrag-generator:latest
     container_name: mietvertrag
     restart: unless-stopped
