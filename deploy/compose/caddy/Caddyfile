@@ -6,7 +6,7 @@ mycontentpilot.de {
     reverse_proxy 127.0.0.1:8080
 }
 
-mietvertrag.mycontentpilot.de {
+mietvertrag.mycontentpilot.de, mietvertrag.germanysupport.de {
     reverse_proxy 127.0.0.1:3010
 }
 
@@ -18,4 +18,12 @@ fs.mycontentpilot.de {
 
 germanysupport.mycontentpilot.de {
     reverse_proxy 127.0.0.1:8090
+}
+
+iqbalnazir.de, www.iqbalnazir.de {
+    reverse_proxy 127.0.0.1:18080
+}
+
+badminton.germanysupport.de {
+    reverse_proxy 127.0.0.1:18090
 }
