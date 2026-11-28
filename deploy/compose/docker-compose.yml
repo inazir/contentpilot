@@ -42,11 +42,11 @@ services:
       - cp_isolated_network
 
   wordpress:
-    image: wordpress:latest
+    image: wordpress:7.1.4-php8.3-apache
     container_name: contentpilot_wp
     restart: always
     ports:
-      - "8080:80" # Map to host port so Caddy can reach it via localhost
+      - "127.0.0.1:8080:80" # Map to host port so Caddy can reach it via localhost
     depends_on:
       - db
     environment:
@@ -57,6 +57,7 @@ services:
     volumes:
       - ../../frontend/wordpress/wp-content/themes/mycontentpilot-theme:/var/www/html/wp-content/themes/mycontentpilot-theme
       - ../../frontend/wordpress/wp-content/plugins:/var/www/html/wp-content/plugins
+      - mycontentpilot_wordpress_data:/var/www/html
     networks:
       - cp_isolated_network
 
@@ -81,7 +82,7 @@ services:
     volumes:
       - ../../data:/app/data
     ports:
-      - "8090:8090"
+      - "127.0.0.1:8090:8090"
     restart: unless-stopped
     user: "${DOCKER_UID}:${DOCKER_GID}"
     networks:
@@ -91,6 +92,9 @@ volumes:
     name: mycontentpilot-site_mycontentpilot_isolated_mysql_data
   mycontentpilot_caddy_data:
   mycontentpilot_caddy_config:
+  mycontentpilot_wordpress_data:
+    external: true
+    name: ${WORDPRESS_DATA_VOLUME:?Set WORDPRESS_DATA_VOLUME to the existing WordPress volume name}
 
 networks:
   cp_isolated_network:
