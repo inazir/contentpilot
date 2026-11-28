@@ -1,7 +1,8 @@
 import React from "react";
 import siteConfig from "../../config/siteConfig.js";
+import SupportCoffeeButton from "../common/SupportCoffeeButton.jsx";
 
-export default function TopBar({ dark, onToggleDark }) {
+export default function TopBar({ dark, onToggleDark, onOpenSupport }) {
   return (
     <header className="topbar">
       <div className="topbar__inner">
@@ -11,6 +12,7 @@ export default function TopBar({ dark, onToggleDark }) {
           <span className="topbar__badge">by {siteConfig.contentPilotName}</span>
         </div>
         <div className="topbar__actions">
+          <SupportCoffeeButton variant="header" onClick={onOpenSupport} />
           <a
             href={siteConfig.contentPilotUrl}
             target="_blank"

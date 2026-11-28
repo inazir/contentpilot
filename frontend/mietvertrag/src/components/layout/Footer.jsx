@@ -1,8 +1,9 @@
 import React from "react";
 import { getFooterLinks } from "../../constants/footerLinks.js";
 import siteConfig from "../../config/siteConfig.js";
+import SupportCoffeeButton from "../common/SupportCoffeeButton.jsx";
 
-export default function Footer() {
+export default function Footer({ onOpenSupport }) {
   const links = getFooterLinks();
   const year  = new Date().getFullYear();
 
@@ -21,6 +22,7 @@ export default function Footer() {
               {link.label}
             </a>
           ))}
+          <SupportCoffeeButton variant="footer" onClick={onOpenSupport} />
         </div>
         <p className="app-footer__copy">
           © {year} {siteConfig.productName} · Teil des{" "}

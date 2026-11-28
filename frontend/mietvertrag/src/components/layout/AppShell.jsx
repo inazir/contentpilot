@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import TopBar from "./TopBar.jsx";
 import Footer from "./Footer.jsx";
+import SupportDialog from "../common/SupportDialog.jsx";
 
 /**
  * AppShell
@@ -8,11 +9,22 @@ import Footer from "./Footer.jsx";
  * Accepts `dark` prop to apply dark mode class on the root element.
  */
 export default function AppShell({ children, dark, onToggleDark }) {
+  const [supportOpen, setSupportOpen] = useState(false);
+  const openSupport = () => setSupportOpen(true);
+
   return (
     <div className={`app-shell${dark ? " dark" : ""}`}>
-      <TopBar dark={dark} onToggleDark={onToggleDark} />
+      <TopBar
+        dark={dark}
+        onToggleDark={onToggleDark}
+        onOpenSupport={openSupport}
+      />
       <main className="app-main">{children}</main>
-      <Footer />
+      <Footer onOpenSupport={openSupport} />
+      <SupportDialog
+        open={supportOpen}
+        onClose={() => setSupportOpen(false)}
+      />
     </div>
   );
 }

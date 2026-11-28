@@ -30,6 +30,9 @@ const siteConfig = {
   // Support / social (optional)
   supportEmail:
     import.meta.env.VITE_SUPPORT_EMAIL || "",
+  paypalUrl: (
+    import.meta.env.VITE_PAYPAL_URL || "https://www.paypal.me/iqbalnazir"
+  ).replace(/\/+$/, ""),
 };
 
 export default siteConfig;
